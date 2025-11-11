@@ -9,8 +9,12 @@ void main() {
 void requestData() {
   String url =
       "https://gist.githubusercontent.com/tetehoma/a76368d32f7028770d8efccaf4fe7e47/raw/ed037820984341324dbf8b93234b38ca9dad30c3/accounts.json";
-  Future <Response> futureResponse = get(Uri.parse(url));
+  Future<Response> futureResponse = get(Uri.parse(url));
   print(futureResponse);
+  //o objeto é do tipo Response, uma classe criada para organizar as informações.
+  futureResponse.then((Response response) {
+    print(response);
+    print(response.body);
+  });
 }
-
 //o Uri passa o valor da url para um formato legivel
