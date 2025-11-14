@@ -2,9 +2,16 @@ import 'package:http/http.dart';
 import 'dart:convert';
 
 void main() {
-  print("Olá mundo");
+  //print("Olá mundo");
  // requestData();
- requestDataAsync();
+// requestDataAsync();
+sendDataAsync({
+"id": "NEW0001",
+"name": "Flutter",
+"lastName": "Dart",
+"balance": 5000,
+});
+
 }
 
 //assincronismo algo que vai demorar/ future
@@ -23,12 +30,25 @@ void requestData() {
   });
   print("Ultima coisa a acontecer na funçao.");
 }
-
-void requestDataAsync() async{
+//todo retorno de uma funcao assincrona é um future
+Future<List<dynamic>> requestDataAsync() async{
     String url =
       "https://gist.githubusercontent.com/tetehoma/a76368d32f7028770d8efccaf4fe7e47/raw/ed037820984341324dbf8b93234b38ca9dad30c3/accounts.json";
   Response response = await get(Uri.parse(url));
-  print(json.decode(response.body)[0]);
-  print("De fato a ultima coisa a acontecer.");
+  return json.decode(response.body);
 }
 //o Uri passa o valor da url para um formato legivel
+sendDataAsync(Map<String,dynamic> mapAccount) async{
+  //cria uma lista que vai receber o retorno da funcao requestData, ou seja, a lista inicial
+  List<dynamic> listAccounts = await requestDataAsync();
+  //adiciona os valores da lista inicial a uma nova lista dinamica
+  listAccounts.add(mapAccount);
+  //adiciona o mapaccount(novo valor) a lista dinamica
+  String content = json.encode(listAccounts);
+  // pega o objeto e transforma em uma string json
+  //pega o arquivo url e tenta enviar o conteudo novo no novo objeto Response.
+   String url =
+      "https://gist.githubusercontent.com/tetehoma/a76368d32f7028770d8efccaf4fe7e47/raw/ed037820984341324dbf8b93234b38ca9dad30c3/accounts.json";
+Response response = await post(Uri.parse(url), body:content);
+print(response.statusCode);
+}
