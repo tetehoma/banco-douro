@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:ffi';
+
 class Account {
   String id;
   String name;
@@ -41,6 +44,25 @@ class Account {
       balance: balance ?? this.balance,
     );
   }
-
+  String toJson() => json.encode(toMap());
+  factory Account.fromJson(String source) =>
+  Account.fromMap(json.decode(source));
   
+
+
+  @override
+  String toString(){
+    return 'Account(id: $id, name: $name, lastName: $lastName, balance: $balance)';
+  }
+  @override
+  bool operator ==(Object other) {
+     if (identical(this, other)) return true;
+        return other is Account &&
+               id == other.id &&
+               name == other.name &&
+               lastName == other.lastName &&
+               balance == other.balance;
+  }
+  @override
+  int get hashCode => Object.hash(id, name, lastName,balance);
 }
