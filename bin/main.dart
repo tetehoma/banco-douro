@@ -12,12 +12,14 @@ StreamSubscription streamSubscription =
   (String info) {
   print(info);
 },);
-  // sendDataAsync({
-  //   "id": "NEW0001",
-  //   "name": "Flutter",
-  //   "lastName": "Dart",
-  //   "balance": 5000,
-  // });
+requestData();
+requestDataAsync();
+ sendDataAsync({
+   "id": "NEW0001",
+   "name": "Flutter",
+    "lastName": "Dart",
+  "balance": 5000,
+  });
 }
 
 //assincronismo algo que vai demorar/ future
@@ -25,18 +27,10 @@ void requestData() {
   String url =
       "https://gist.githubusercontent.com/tetehoma/a76368d32f7028770d8efccaf4fe7e47/raw/ed037820984341324dbf8b93234b38ca9dad30c3/accounts.json";
   Future<Response> futureResponse = get(Uri.parse(url));
-  print(futureResponse);
   //o objeto é do tipo Response, uma classe criada para organizar as informações.
   futureResponse.then((Response response) {
-    print(response);
-    print(response.body);
-    List<dynamic> listAcounts = json.decode(response.body);
-    Map<String, dynamic> mapCarla = listAcounts.firstWhere(
-      (element) => element["name"] == "Carla",
-    );
-    print(mapCarla["balance"]);
+    streamController.add("${DateTime.now()}| Requisição de leitura (usando then).");
   });
-  print("Ultima coisa a acontecer na funçao.");
 }
 
 //todo retorno de uma funcao assincrona é um future
@@ -44,6 +38,7 @@ Future<List<dynamic>> requestDataAsync() async {
   String url =
       "https://gist.githubusercontent.com/tetehoma/a76368d32f7028770d8efccaf4fe7e47/raw/ed037820984341324dbf8b93234b38ca9dad30c3/accounts.json";
   Response response = await get(Uri.parse(url));
+      streamController.add("${DateTime.now()}| Requisição de leitura.");
   return json.decode(response.body);
 }
 
@@ -70,5 +65,10 @@ void sendDataAsync(Map<String, dynamic> mapAccount) async {
       },
     }),
   );
-  print(response.statusCode);
+  if(response.statusCode.toString()[0] == "2"){
+         streamController.add("${DateTime.now()}| Requisição de adição bem sucedida (${mapAccount["name"]})");
+  } else{
+         streamController.add("${DateTime.now()}| Requisição falhou(${mapAccount["name"]})");
+
+  }
 }
