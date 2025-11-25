@@ -1,3 +1,4 @@
+import 'package:dart_assincronismo/api_key.dart';
 import 'package:http/http.dart';
 import 'dart:convert';
 
@@ -38,7 +39,7 @@ Future<List<dynamic>> requestDataAsync() async{
   return json.decode(response.body);
 }
 //o Uri passa o valor da url para um formato legivel
-sendDataAsync(Map<String,dynamic> mapAccount) async{
+void sendDataAsync(Map<String,dynamic> mapAccount) async{
   //cria uma lista que vai receber o retorno da funcao requestData, ou seja, a lista inicial
   List<dynamic> listAccounts = await requestDataAsync();
   //adiciona os valores da lista inicial a uma nova lista dinamica
@@ -47,8 +48,22 @@ sendDataAsync(Map<String,dynamic> mapAccount) async{
   String content = json.encode(listAccounts);
   // pega o objeto e transforma em uma string json
   //pega o arquivo url e tenta enviar o conteudo novo no novo objeto Response.
+   //alterando a url para usar a chve api - padrão de api
    String url =
-      "https://gist.githubusercontent.com/tetehoma/a76368d32f7028770d8efccaf4fe7e47/raw/ed037820984341324dbf8b93234b38ca9dad30c3/accounts.json";
-Response response = await post(Uri.parse(url), body:content);
-print(response.statusCode);
+      "https://api.github.com/gists/a76368d32f7028770d8efccaf4fe7e47";
+Response response = await post(
+  Uri.parse(url), 
+  headers: {
+    "Authorization": "Bearer $githubApiKey"},
+   body: json.encode({
+    "description" : "account.json",
+    "public": true,
+    "files":{
+      "accounts.json":{
+        "content": content,
+      }
+    }
+   }),
+   );
+  print(response.statusCode);
 }
