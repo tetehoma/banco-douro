@@ -22,11 +22,16 @@ Future<List<Account>> getAll() async {
         listAccounts.add(account);
       }
 }
-addAccount(Map<String, dynamic> mapAccount) async {
-  List<dynamic> listAccounts = await getAll();
-  listAccounts.add(mapAccount);
-  String content = json.encode(listAccounts);
- 
+addAccount(Account account) async {
+  List<Account> listAccounts = await getAll();
+  listAccounts.add(account);
+
+  List<Map<String,dynamic>> listcontent = [];
+  for (Account account in listAccounts){
+    listcontent.add(account.toMap());
+  }
+ String content = json.encode(listcontent);
+
   Response response = await post(
     Uri.parse(url),
     headers: {"Authorization": "Bearer $githubApiKey"},
@@ -39,9 +44,9 @@ addAccount(Map<String, dynamic> mapAccount) async {
     }),
   );
   if(response.statusCode.toString()[0] == "2"){
-         _streamController.add("${DateTime.now()}| Requisição de adição bem sucedida (${mapAccount["name"]})");
+         _streamController.add("${DateTime.now()}| Requisição de adição bem sucedida (${account.name})");
   } else{
-         _streamController.add("${DateTime.now()}| Requisição falhou(${mapAccount["name"]})");
+         _streamController.add("${DateTime.now()}| Requisição falhou(${account.name})");
 
   }
 }
