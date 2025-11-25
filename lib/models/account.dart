@@ -10,7 +10,7 @@ class Account {
     required this.lastName,
     required this.balance,
   });
-  
+
   factory Account.fromMap(Map<String, dynamic> map){
     return Account(
       id: map["id"], 
@@ -27,4 +27,20 @@ class Account {
      " balance": balance,
     };
   }
+
+  Account copyWith({
+  String? id,
+  String? name,
+  String? lastName,
+  double? balance,
+  }) {
+    return Account (
+      id: id ?? this.id,
+      name: name ?? this.name,
+      lastName: lastName ?? this.lastName,
+      balance: balance ?? this.balance,
+    );
+  }
+
+  
 }
