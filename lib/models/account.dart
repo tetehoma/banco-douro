@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:ffi';
 
 class Account {
   String id;
@@ -45,10 +44,9 @@ class Account {
     );
   }
   String toJson() => json.encode(toMap());
+
   factory Account.fromJson(String source) =>
   Account.fromMap(json.decode(source));
-  
-
 
   @override
   String toString(){
