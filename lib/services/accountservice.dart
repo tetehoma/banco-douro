@@ -21,8 +21,9 @@ Future<List<Account>> getAll() async {
         Account account = Account.fromMap(mapAccount);
         listAccounts.add(account);
       }
+      return listAccounts;
 }
-addAccount(Account account) async {
+ addAccount(Account account) async {
   List<Account> listAccounts = await getAll();
   listAccounts.add(account);
 
