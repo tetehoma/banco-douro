@@ -28,6 +28,7 @@ class Accountscreen {
           }
           case "2":
           { 
+            await _addExampleAccount();
             break;
           }
           case "3":
@@ -44,7 +45,7 @@ class Accountscreen {
       }
    }
  }  
-    _getAllAccounts() async{
+    dynamic _getAllAccounts() async{
         List <Account> listAccounts = await _accountService.getAll();
         print(listAccounts);
   }

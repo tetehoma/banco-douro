@@ -1,5 +1,5 @@
 
-import 'package:dart_assincronismo/screams/accountscreen.dart';
+import 'package:dart_assincronismo/screens/accountscreen.dart';
 
 void main() {
   Accountscreen accountscream = Accountscreen();
